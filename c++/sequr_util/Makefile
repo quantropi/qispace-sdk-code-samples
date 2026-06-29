@@ -12,6 +12,7 @@ include make.auto_platform
 
 QEEPLIB_DIR ?=$(ROOT_DIR)/libqeep
 QEEPLIB ?= $(QEEPLIB_DIR)/$(LIB_PREFIX)qeep-$(LIBNAME_SUFFIX).$(LIB_EXT)
+TQRNDLIB ?= $(QEEPLIB_DIR)/$(LIB_PREFIX)tqrnd-$(LIBNAME_SUFFIX).$(LIB_EXT)
 
 
 ifeq ("$(wildcard ../../libqeep)","")
@@ -60,6 +61,9 @@ demo_qeep: demo_qeep.$(OBJ_EXT)
 demo_pqrnd: demo_pqrnd.$(OBJ_EXT) 
 	$(LD) $(EXEOUT_FLAG)$@$(EXE_EXT) $(LINK_GROUP_BEGIN) $^ $(QEEPLIB) $(SEQUR_UTIL_LIB) $(LINK_GROUP_END) $(LDFLAGS)  
 
+demo_tqrnd: demo_tqrnd.$(OBJ_EXT) 
+	$(LD) $(EXEOUT_FLAG)$@$(EXE_EXT) $(LINK_GROUP_BEGIN) $^ $(TQRNDLIB) $(LINK_GROUP_END) $(LDFLAGS)  
+
 clean:
 	rm -f $(SEQUR_UTIL_LIB) *.$(OBJ_EXT) demo_sequr_key_gen$(EXE_EXT) demo_sequr_key_query$(EXE_EXT) \
-	demo_qeep$(EXE_EXT) demo_sequr_qe_gen$(EXE_EXT) demo_pqrnd$(EXE_EXT)
+	demo_qeep$(EXE_EXT) demo_sequr_qe_gen$(EXE_EXT) demo_pqrnd$(EXE_EXT) demo_tqrnd$(EXE_EXT)

@@ -1,6 +1,6 @@
 # QiSpace Sequr Util Demo for C++ Application
 
-  A functionality demo based in C++ to demonstrate the usage of the QEEP, SEQUR, and PQRND APIs as well as QiSpace RESTful API.
+  A functionality demo based in C++ to demonstrate the usage of the QEEP, SEQUR, PQRND and TQRND APIs as well as QiSpace RESTful API.
 
   The demos are tested on Ubuntu, MacOS Intel and M1, RaspberryPI.
 
@@ -9,6 +9,7 @@
 - **SEQUR**: Demonstrates the use of **SEQUR API to decode arbitrary QiSpace Enterprise payloads** using either a pre-loaded or QiSpace REST API retrieved subscriber key (subkey).
 - **QEEP**: Demonstrates the use of **QEEP API for encryption/decryption**. 
 - **PQRND**: Demonstrates the use of **PQRND API for generating Pseudo Quantum Random Data** with either pre-loaded Quantum Entropy (QE) or QiSpace REST API retrieved QE.
+- **TQRND**: Demonstrates use of **TQRND API for generating True Quantum Random Data** using system jitter measurements.
 
 ## **Installation and Preparation**
 1. Download or checkout `qispace-sdk-code-sample` git repository to the local machine.
@@ -29,7 +30,7 @@
 
 ## **Build Demo**
 
-The demo can be build as per below run command corresponding to each host platform.
+The five demos can be build as per below run command corresponding to each host platform.
 
 1. Ubuntu: 
     
@@ -57,7 +58,7 @@ The demo can be build as per below run command corresponding to each host platfo
 
 ## **Run Demo**
 
-We have four different demos showing the functionality of QiSpace SDK.
+We have six different demos showing the functionality of QiSpace SDK.
 
 1. **Generate Key demo**
 
@@ -189,7 +190,7 @@ We have four different demos showing the functionality of QiSpace SDK.
       ------------------------
       ```
 
-5. **PQRND demo:**
+5. **PQRND demo**
 
     PQRND demo provides example code to use PQRND APIs with QE to generate quantum random string.
 
@@ -219,3 +220,57 @@ We have four different demos showing the functionality of QiSpace SDK.
       Done!
       ------------------------
       ```
+
+6. **TQRND demo**
+
+    `TQRND demo` provides example code to use TQRND APIs to generate true quantum random string.
+
+    To build TQRND demo you need below libraries and run commands for each host platforms.
+
+    1. Ubuntu:
+      
+        Library: `libtqrnd-gcc-x64.a`
+
+        Command: `make demo_tqrnd`
+
+    2. RaspberryPI:
+      
+        Library: `libtqrnd-rpigcc64-aarch64.a`
+
+        Command: `make demo_tqrnd`
+
+    3. Mac Intel:
+      
+        Library: `libtqrnd-clang-x64.a`
+
+        Command: `make demo_tqrnd`
+
+    4. Mac M1:
+        
+        Library: `libtqrnd-clang-arm64mac.a`
+
+        Command: `make MAC_M1=1 demo_tqrnd`
+
+    
+    - Execute the `demo_tqrnd` with the below arguments:
+
+        ```
+        Usage: ./demo_tqrnd [-h] [--length len]
+
+        options:
+          -h, --help           Show this help message and exit
+          --length             Required length of true quantum random string to generate in bytes
+        ```
+
+    - You might get an output as below:
+
+        ```
+        Demo TQRND operations...
+        Initializing TQRND handle...
+        Success!
+        Generating TQRND...
+        Success!
+        Generated True Quantum Random Data: B2A96DE6CE5CA3E7DDDD68E56AF5A21F
+        Done!
+        ------------------------
+        ```
