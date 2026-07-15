@@ -1,15 +1,16 @@
 # QiSpace-SDK-Demo-Kotlin-App
 
-A Kotlin-based Android demo application demonstrating the functionality and usage of QiSpace QEEP, SEQUR, PQRND and MASQ APIs. Developed on Android API 35.
+A Kotlin-based Android demo application demonstrating the functionality and usage of QiSpace QEEP, SEQUR, PQRND, MASQ and TQRND APIs. Developed on Android API 35.
 
-Note: The application was developed on an emulated Google Pixel 9 running Android 15 (API 35). UI elements may differ on devices with different displays. Internet access is required to properly run this app.
+Note: The application was developed on an emulated Google Pixel 9 running Android 16 (API 35). UI elements may differ on devices with different displays. Internet access is required to properly run this app.
 
 ## **Overview**
 - #### SEQUR: Demonstrates the functionality of SEQUR API to decode the Quantum Entropy (or any other QiSpace-retrieved payload) and the QiSpace QE REST API.
 - #### QEEP: Shows an instance of QEEP API encryption/decryption usage and the accompanying QiSpace QK REST API.
 - #### MASQ: MASQ provides Asymmetric Encryption functionality. The two main functions of MASQ are Key Exchange and Digital Signature using a pair of public and private keys.
+- #### TQRND: Demonstrates use of **TQRND API for generating True Quantum Random Data** using system jitter measurements.
 
-On the landing page, a user can access additional demo pages that illustrate the SEQUR, QEEP, and MASQ (Available Now!) APIs via buttons and text boxes. The back button may be pressed from any page to return to the landing page.
+On the landing page, a user can access additional demo pages that illustrate the SEQUR, QEEP, TQRND, and MASQ APIs via buttons and text boxes. The back button may be pressed from any page to return to the landing page.
 
 ## **Installation and Preparation**
 1. Download this git repository to a local machine.
@@ -57,6 +58,9 @@ _Assume the sub_key and token are already established._
 - Keypair: Generate a public-private keypair from QiSpace MASQ DS API.
 - SIGN: Apply MASQ DS API to sign the message and generate the signature.
 - VERIFY: Apply MASQ DS API to verify the message.
+
+### TQRND `tqrndActivity` :
+- Generate RANDOM STRING: Generate a True Quantum Random Data string using system jitter measurements.
 
 ## **Libraries**
 *No installation required*

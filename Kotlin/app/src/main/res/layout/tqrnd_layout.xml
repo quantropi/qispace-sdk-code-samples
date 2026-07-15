@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/button_retrieve"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+
+    <Button
+        android:id="@+id/button_tqrnd_back"
+        android:layout_width="131dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="140dp"
+        android:layout_marginBottom="88dp"
+        android:text="Back"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/button_get_rand"
+        android:layout_width="139dp"
+        android:layout_height="89dp"
+        android:layout_marginStart="136dp"
+        android:layout_marginBottom="488dp"
+        android:text="get random string"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="159dp"
+        android:layout_marginTop="116dp"
+        android:layout_marginEnd="16dp"
+        android:text="Random String:"
+        app:layout_constraintEnd_toEndOf="@id/button_tqrnd_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button_get_rand" />
+
+    <TextView
+        android:id="@+id/text_rand_display"
+        android:layout_width="206dp"
+        android:layout_height="89dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="100dp"
+        android:text="* TQRND generated random string*"
+        android:textAlignment="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <Button
+        android:id="@+id/tqrnd_demo"
+        android:layout_width="239dp"
+        android:layout_height="79dp"
+        android:layout_marginTop="57dp"
+        android:layout_marginEnd="87dp"
+        android:text="TQRND DEMO"
+        android:textColor="#7C4DFF"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

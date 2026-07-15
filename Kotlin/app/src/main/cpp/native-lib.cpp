@@ -17,6 +17,8 @@
 #include "../../../../QiSpace_SDK_Lib/kem/lib_hppk/masq_kem_error.h"
 #include "../../../../QiSpace_SDK_Lib/ds/lib_ghppk/masq_ds.h"
 #include "../../../../QiSpace_SDK_Lib/ds/lib_ghppk/masq_ds_error.h"
+//Add TQRND includes
+#include "../../../../QiSpace_SDK_Lib/qeep/lib/qispace_tqrnd.h"
 
 
 // This file calls the QEEP SDK APIs
@@ -230,6 +232,53 @@ JNICALL Java_com_example_demoqispaceapp_sequrKotlinWrapper_pQrndCloseJ(
     QEEP_RET ret;
     ret = pQrndClose((pQrnd_Handle)(unsigned long)handle);
     return (int)ret;
+}
+
+//-----------------------------------------------------------------------------
+//Wrapping TQRND APIs
+
+extern "C"
+JNIEXPORT jlong
+JNICALL Java_com_example_demoqispaceapp_tqrndKotlinWrapper_tQrndInitJ(
+        JNIEnv* env,
+        jobject obj,
+        jlong handle) {
+    (void)env;
+    (void)obj;
+    int ret;
+    tQrnd_Handle tHandle;
+    ret = tQrndInit(&tHandle);
+    if (ret != 0)  tHandle = 0;
+    return (unsigned long)(tHandle);
+}
+
+extern "C"
+JNIEXPORT jint
+JNICALL Java_com_example_demoqispaceapp_tqrndKotlinWrapper_tQrndReadJ(
+        JNIEnv* env,
+        jobject obj,
+        jlong handle,
+        jbyteArray randomVal,
+        jint rand_len) {
+    (void)obj;
+    int ret;
+    jbyte *jout = (*env).GetByteArrayElements(randomVal, 0);
+    ret = tQrndRead((tQrnd_Handle)handle, (char*)jout, rand_len);
+    (*env).ReleaseByteArrayElements(randomVal, jout, 0);
+    return ret;
+}
+
+extern "C"
+JNIEXPORT jint
+JNICALL Java_com_example_demoqispaceapp_tqrndKotlinWrapper_tQrndCloseJ(
+        JNIEnv* env,
+        jobject obj,
+        jlong handle) {
+    (void)env;
+    (void)obj;
+    int ret;
+    ret = tQrndClose((tQrnd_Handle)(unsigned long)handle);
+    return ret;
 }
 
 //-------------------------------------------------------------------------------------------
