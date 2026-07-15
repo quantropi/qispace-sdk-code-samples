@@ -2,7 +2,7 @@
 # documentation: https://d.android.com/studio/projects/add-native-code.html
 
 # Sets the minimum version of CMake required to build the native library.
-cmake_minimum_required(VERSION 4.1.1)
+cmake_minimum_required(VERSION 4.1.2)
 
 # Declares and names the project.
 project("QiSpace_SDK")
@@ -53,6 +53,11 @@ set(
         MASQ_KEM_ANDROID_A
         ${CMAKE_CURRENT_SOURCE_DIR}/../../../../QiSpace_SDK_Lib/kem/lib_hppk/libmasq_kem_hppk-android-clang-${CMAKE_ANDROID_ARCH_ABI}.a)
 
+set(
+        TQRND_ANDROID_A
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../../QiSpace_SDK_Lib/qeep/lib/libtqrnd-android-clang-${CMAKE_ANDROID_ARCH_ABI}.a)
+
+
 
 # add the shared library into the project to be used and packaged into Android package (APK or AAB)
 add_library(
@@ -69,6 +74,10 @@ add_library(
         IMPORTED)
 add_library(
         masq-kem-android
+        STATIC
+        IMPORTED)
+add_library(
+        tqrnd-android
         STATIC
         IMPORTED)
 
@@ -93,6 +102,11 @@ set_target_properties(
         PROPERTIES
         IMPORTED_LOCATION ${MASQ_KEM_ANDROID_A})
 
+set_target_properties(
+        tqrnd-android
+        PROPERTIES
+        IMPORTED_LOCATION ${TQRND_ANDROID_A})
+
 # Add the library to this project
 target_link_libraries(
         native-lib
@@ -100,4 +114,5 @@ target_link_libraries(
         masq-bn-android
         masq-ds-android
         masq-kem-android
+        tqrnd-android
         ${log-lib})

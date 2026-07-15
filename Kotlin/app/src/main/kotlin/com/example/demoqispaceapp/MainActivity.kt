@@ -21,11 +21,12 @@ import java.nio.charset.StandardCharsets
 import java.util.*
 
 /**
- * Currently, MainActivity is the landing page to navigate to 3 other pages:
+ * Currently, MainActivity is the landing page to navigate to 5 other pages:
  *   a. qeepActivity: handles QEEP operation and related QiSpace API for retrieving QK -> get QK, encrypt and decrypt
  *   b. sequrActivity: handles SEQUR operations and related Qispace API for retrieving QE -> setup subkey, get QE and get random numbers
  *   c. masqKemActivity: handles MASQ KEM operations -> generate keypair, encaps, decaps
  *   d. masqDsActivity: handles MASQ DS operations -> generate keypair, sign the message, verify the message
+ *   e. tqrndActivity: handles TQRND operations -> generate random numbers
  */
 
 class MainActivity : AppCompatActivity() {
@@ -75,6 +76,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.button_to_masq_ds).setOnClickListener{
             val toMasqDs = Intent(this, masqDsActivity::class.java)
             startActivity(toMasqDs)
+        }
+
+        // BUTTON: Sends user to TQRND demo page
+        findViewById<Button>(R.id.button_to_tqrnd).setOnClickListener{
+            val toTqrnd = Intent(this, tqrndActivity::class.java)
+            startActivity(toTqrnd)
         }
 
     }

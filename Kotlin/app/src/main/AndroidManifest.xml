@@ -18,19 +18,23 @@
         </activity>
 
         <activity android:name = ".sequrActivity"
-            android:label = "Sequr Page"
+            android:label = "SEQUR Page"
             android:theme = "@style/Theme.AppCompat"/>
 
         <activity android:name = ".qeepActivity"
-            android:label= "Qeep Page"
+            android:label= "QEEP Page"
             android:theme = "@style/Theme.AppCompat"/>
 
         <activity android:name=".masqKemActivity"
-            android:label="Masq-KEM Page"
+            android:label="MASQ-KEM Page"
             android:theme="@style/Theme.AppCompat"/>
 
         <activity android:name=".masqDsActivity"
-            android:label="Masq-DS Page"
+            android:label="MASQ-DS Page"
+            android:theme="@style/Theme.AppCompat"/>
+
+        <activity android:name=".tqrndActivity"
+            android:label="TQRND Page"
             android:theme="@style/Theme.AppCompat"/>
 
 
